@@ -23,7 +23,7 @@ Before accessing the APIs, you'll need an access token for authentication. Selld
   1. Visit [OAuth Client Creation](https://selldone.com/developer/access).
   2. Create an OAuth Client and follow the standard OAuth2 flow.
 
-### 3. 🪄ERP Bridge (Recommended✅)
+### 3. 🪄ERP Bridge (Recommended✅✅✅)
 
 * **Recommended Use:** Simple integrations for clients or partners.
 * **How:**
@@ -62,17 +62,6 @@ GET https://api.selldone.com/shops/{shop_id}/products/all-admin?dir=*&products_o
 | `limit`      | Max items per request (up to 250).                |
 | `updated_at` | ISO timestamp to get only recently updated items. |
 
-#### Advanced Query Parameters:
-
-| Parameter                       | Description                                |
-| ------------------------------- | ------------------------------------------ |
-| `search`, `search_type`         | Search term and type.                      |
-| `statuses`, `types`, `tags`     | Filter by status, type, or tags.           |
-| `sort`, `sortDesc`, `dir`       | Sorting options.                           |
-| `vendor`, `vendor_id`           | Filter by vendor.                          |
-| `with_*` flags                  | Include related data like translations.    |
-| `pos_mode`, `only_dropshipping` | Point-of-sale mode or dropshipping filter. |
-| `map`, `bounds`, `surrounded`   | Geo-based filtering.                       |
 
 #### Example:
 
