@@ -8,7 +8,7 @@ Synchronizing and managing product inventory through APIs simplifies operations,
 
 Before accessing the APIs, you'll need an access token for authentication. Selldone provides several methods to obtain one:
 
-### 1. Personal Access Token
+### 1. Personal Access Token (Not Recommended)
 
 * **Recommended Use:** Internal/admin usage.
 * **How:**
