@@ -41,7 +41,7 @@
 </ol>
 </li>
 </ul>
-<h3>3. ERP Bridge (Recommended)</h3>
+<h3>3. 🪄 ERP Bridge (Recommended ✅)</h3>
 <ul>
 <li>
 <p><strong>Recommended Use:</strong> Simple integrations for clients or partners.</p>
