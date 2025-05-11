@@ -1,136 +1,4 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1>Basic Work with Products API to Sync and Update Inventory and Products</h1>
-<p>Synchronizing and managing product inventory through APIs simplifies operations, automates workflows, and ensures data accuracy. This article provides a comprehensive guide to using Selldone's Product API to retrieve and update your product information effectively.</p>
-<hr>
-<h2>Getting Your Access Token</h2>
-<p>Before accessing the APIs, you'll need an access token for authentication. Selldone provides several methods to obtain one:</p>
-<h3>1. Personal Access Token (Not Recommended)</h3>
-<ul>
-<li>
-<p><strong>Recommended Use:</strong> Internal/admin usage.</p>
-</li>
-<li>
-<p><strong>How:</strong></p>
-<ol>
-<li>
-<p>Go to the <a href="https://selldone.com/developer/access">Developer Panel</a>.</p>
-</li>
-<li>
-<p>Generate a Personal Access Token.</p>
-</li>
-</ol>
-</li>
-<li>
-<p><strong>Note:</strong> This token has access to <strong>all your shops</strong> — avoid using it for single-shop integrations.</p>
-</li>
-</ul>
-<h3>2. OAuth2 Access Token (Advanced)</h3>
-<ul>
-<li>
-<p><strong>Recommended Use:</strong> Third-party services requiring user authentication.</p>
-</li>
-<li>
-<p><strong>How:</strong></p>
-<ol>
-<li>
-<p>Visit <a href="https://selldone.com/developer/access">OAuth Client Creation</a>.</p>
-</li>
-<li>
-<p>Create an OAuth Client and follow the standard OAuth2 flow.</p>
-</li>
-</ol>
-</li>
-</ul>
-<h3>3. 🪄 ERP Bridge (Recommended ✅)</h3>
-<ul>
-<li>
-<p><strong>Recommended Use:</strong> Simple integrations for clients or partners.</p>
-</li>
-<li>
-<p><strong>How:</strong></p>
-<ol>
-<li>
-<p>Share this link:</p>
-</li>
-</ol>
-</li>
-</ul>
-<pre><code>https://selldone.com/auth/erp?scopes[]=selldone:identification&amp;scopes[]=backoffice:shop:read&amp;scopes[]=backoffice:product:read&amp;scopes[]=backoffice:product:write&amp;scopes[]=backoffice:category:read
-</code></pre>
-<ol start="2">
-<li>
-<p>The user selects a shop and gets an access token.</p>
-</li>
-</ol>
-<ul>
-<li>
-<p><strong>Tip:</strong> Add or remove scopes as needed. <a href="https://github.com/selldone/erp">See the GitHub docs</a> for more.</p>
-</li>
-</ul>
-<h3>4. Connect Bridge (Advanced)</h3>
-<ul>
-<li>
-<p><strong>Recommended Use:</strong> Embed your service into Selldone.</p>
-</li>
-<li>
-<p><strong>How:</strong> No token creation required. See <a href="https://github.com/selldone/sample-connect-provider">Sample Connect Provider</a>.</p>
-</li>
-</ul>
-<hr>
-<h2>API Endpoints &amp; Parameters</h2>
-<h3>📦 Retrieve Full Product List</h3>
-<ul>
-<li>
-<p><strong>Endpoint:</strong></p>
-</li>
-</ul>
-<pre><code>GET https://api.selldone.com/shops/{shop_id}/products/all-admin
-</code></pre>
-<h4>Essential Query Parameters:</h4>
-
-Parameter | Description
--- | --
-offset | Starting index for pagination.
-limit | Max items per request (up to 250).
-updated_at | ISO timestamp to get only recently updated items.
-
-
-<h4>Example:</h4>
-<pre><code class="language-http">POST https://api.selldone.com/shops/12345/products/9876/edit
-Authorization: Bearer YOUR_ACCESS_TOKEN
-Content-Type: application/json
-
-{
-  "title": "Eco-Friendly Yoga Mat",
-  "available": 50,
-  "price": 19.95,
-  "sku": "YOGA-2024-ECO",
-  "category_id": 12,
-  "status": "active",
-  "condition": "new",
-  "brand": "ZenMotion"
-}
-</code></pre>
-<hr>
-<h2>✅ Best Practices</h2>
-<ul>
-<li>
-<p>🔄 Use <code>updated_at</code> to reduce sync overhead when polling.</p>
-</li>
-<li>
-<p>📑 Use pagination (<code>offset</code> &amp; <code>limit</code>) in product lists.</p>
-</li>
-<li>
-<p>🔒 Rotate tokens regularly and store them securely.</p>
-</li>
-<li>
-<p>🧪 Always test on sandbox or test shops before deploying updates.</p>
-</li>
-</ul>
-<hr>
-<p>By following this comprehensive guide, developers and ERP integrators can fully manage product data inside Selldone. With fine-grained filtering and flexible update options, it's easier than ever to sync inventory, change product details, and build reliable backend systems.</p></body></html><!--EndFragment-->
-</body>
-</html># Basic Work with Products API to Sync and Update Inventory and Products
+# Basic Work with Products API to Sync and Update Inventory and Products
 
 Synchronizing and managing product inventory through APIs simplifies operations, automates workflows, and ensures data accuracy. This article provides a comprehensive guide to using Selldone's Product API to retrieve and update your product information effectively.
 
@@ -144,8 +12,7 @@ Before accessing the APIs, you'll need an access token for authentication. Selld
 
 * **Recommended Use:** Internal/admin usage.
 * **How:**
-
-  1. Go to the [[Developer Panel](https://selldone.com/developer/access)](https://selldone.com/developer/access).
+  1. Go to the [Developer Panel](https://selldone.com/developer/access).
   2. Generate a Personal Access Token.
 * **Note:** This token has access to **all your shops** — avoid using it for single-shop integrations.
 
@@ -153,15 +20,13 @@ Before accessing the APIs, you'll need an access token for authentication. Selld
 
 * **Recommended Use:** Third-party services requiring user authentication.
 * **How:**
-
-  1. Visit [[OAuth Client Creation](https://selldone.com/developer/access)](https://selldone.com/developer/access).
+  1. Visit [OAuth Client Creation](https://selldone.com/developer/access).
   2. Create an OAuth Client and follow the standard OAuth2 flow.
 
-### 3. ERP Bridge (Recommended)
+### 3. 🪄ERP Bridge (Recommended✅)
 
 * **Recommended Use:** Simple integrations for clients or partners.
 * **How:**
-
   1. Share this link:
 
 ```
@@ -170,12 +35,12 @@ https://selldone.com/auth/erp?scopes[]=selldone:identification&scopes[]=backoffi
 
 2. The user selects a shop and gets an access token.
 
-* **Tip:** Add or remove scopes as needed. [[See the GitHub docs](https://github.com/selldone/erp)](https://github.com/selldone/erp) for more.
+* **Tip:** Add or remove scopes as needed. [See the GitHub docs](https://github.com/selldone/erp) for more.
 
 ### 4. Connect Bridge (Advanced)
 
 * **Recommended Use:** Embed your service into Selldone.
-* **How:** No token creation required. See [[Sample Connect Provider](https://github.com/selldone/sample-connect-provider)](https://github.com/selldone/sample-connect-provider).
+* **How:** No token creation required. See [Sample Connect Provider](https://github.com/selldone/sample-connect-provider).
 
 ---
 
