@@ -51,7 +51,7 @@ https://selldone.com/auth/erp?scopes[]=selldone:identification&scopes[]=backoffi
 * **Endpoint:**
 
 ```
-GET https://api.selldone.com/shops/{shop_id}/products/all-admin
+GET https://api.selldone.com/shops/{shop_id}/products/all-admin?dir=*&products_only=true&with_total=true&offset=0&limit=10
 ```
 
 #### Essential Query Parameters:
@@ -77,7 +77,7 @@ GET https://api.selldone.com/shops/{shop_id}/products/all-admin
 #### Example:
 
 ```http
-GET https://api.selldone.com/shops/12345/products/all-admin?offset=0&limit=100&updated_at=2024-01-01T00:00:00Z
+GET https://api.selldone.com/shops/12345/products/all-admin?dir=*&products_only=true&with_total=true&offset=0&limit=10&updated_at=2024-01-01T00:00:00Z
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
