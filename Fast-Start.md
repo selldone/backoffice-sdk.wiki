@@ -103,7 +103,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit
 ```
 
-#### Essential Body Parameters:
+#### Some Body Parameters:
 
 | Parameter   | Type    | Description        |
 | ----------- | ------- | ------------------ |
@@ -112,20 +112,12 @@ POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit
 | `price`     | float   | Selling price      |
 | `sku`       | string  | Stock Keeping Unit |
 
-#### Advanced Body Parameters:
 
-| Parameter                         | Type         | Description                            |
-| --------------------------------- | ------------ | -------------------------------------- |
-| `status`, `type`                  | string       | Set product visibility and type        |
-| `category_id`, `tags`             | string       | Categorization and tagging             |
-| `brand`, `style`                  | string       | Product branding and design            |
-| `condition`                       | string       | Product condition (e.g., new, used)    |
-| `price_label`, `price_input`      | string/float | Additional pricing controls            |
-| `hsn`, `gpc`, `gtin`, `mpn`       | string       | Product codes                          |
-| `map_id`, `map`, `bounds`         | geo          | Location-based availability            |
-| `video`, `blog`, `guide_id`       | string       | Related content/media                  |
-| `warranty_id`, `return_policy_id` | int          | Service & return policies              |
-| `with_*` flags                    | boolean      | Toggle loading of additional relations |
+🚨 **IMPORTANT:** When editing a product, you only need to send the fields you want to update. The system **should not** reset or nullify other fields you don't include.
+If you notice any field being changed or cleared without you sending it (e.g., `SKU` gets removed), please report it to support immediately.
+For example, if you're only updating the `SKU`, just send the `SKU`—nothing else is required.
+
+
 
 #### Example:
 
