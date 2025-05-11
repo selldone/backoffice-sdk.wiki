@@ -70,7 +70,7 @@ GET https://api.selldone.com/shops/12345/products/all-admin?dir=*&products_only=
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-[**More about Fetch Products List API**](/Fetch-Products-List)
+[**More about Fetch Products List API**](https://github.com/selldone/backoffice-sdk/wiki/Fetch-Products-List)
 
 
 ---
@@ -141,7 +141,7 @@ Content-Type: application/json
 ```
 
 
-[**More about Edit Product API**](/Edit-Product)
+[**More about Edit Product API**](https://github.com/selldone/backoffice-sdk/wiki/Edit-Product)
 
 
 ---
