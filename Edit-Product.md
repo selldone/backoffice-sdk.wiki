@@ -10,7 +10,7 @@ Use this endpoint to edit an existing product. Make sure your token has the corr
 
 ---
 
-#### ✅ Required Body Parameters
+#### ✅ Common Body Parameters
 
 | Parameter   | Type    | Description                                      |
 |-------------|---------|--------------------------------------------------|
