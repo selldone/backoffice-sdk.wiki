@@ -2,9 +2,9 @@
 <!--StartFragment--><html><head></head><body><h1>Basic Work with Products API to Sync and Update Inventory and Products</h1>
 <p>Synchronizing and managing product inventory through APIs simplifies operations, automates workflows, and ensures data accuracy. This article provides a comprehensive guide to using Selldone's Product API to retrieve and update your product information effectively.</p>
 <hr>
-<h2>Getting Your Access Token (Not Recommended)</h2>
+<h2>Getting Your Access Token</h2>
 <p>Before accessing the APIs, you'll need an access token for authentication. Selldone provides several methods to obtain one:</p>
-<h3>1. Personal Access Token</h3>
+<h3>1. Personal Access Token (Not Recommended)</h3>
 <ul>
 <li>
 <p><strong>Recommended Use:</strong> Internal/admin usage.</p>
