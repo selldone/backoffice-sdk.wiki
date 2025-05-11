@@ -116,7 +116,7 @@ POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit
 | Parameter   | Type    | Description        |
 | ----------- | ------- | ------------------ |
 | `title`     | string  | Product name       |
-| `available` | integer | Inventory stock    |
+| `quantity` | integer | Inventory stock    |
 | `price`     | float   | Selling price      |
 | `sku`       | string  | Stock Keeping Unit |
 
@@ -163,6 +163,3 @@ Content-Type: application/json
 * 🔒 Rotate tokens regularly and store them securely.
 * 🧪 Always test on sandbox or test shops before deploying updates.
 
----
-
-By following this comprehensive guide, developers and ERP integrators can fully manage product data inside Selldone. With fine-grained filtering and flexible update options, it's easier than ever to sync inventory, change product details, and build reliable backend systems.
