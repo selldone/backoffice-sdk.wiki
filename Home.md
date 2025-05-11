@@ -26,7 +26,3 @@ Welcome to the official documentation for the **Selldone Backoffice API** — yo
 - 🧰 ERP and CRM integrations
 - 🌐 Webhooks and Callback Listeners
 
----
-
-Need help or have questions?  
-📨 Contact support at [support.selldone.com](https://support.selldone.com) or visit our [Developer GitHub](https://github.com/selldone).
