@@ -37,6 +37,10 @@ To access Selldone's Backoffice API, you need a valid access token. Depending on
 https://selldone.com/auth/erp?scopes[]=selldone:identification&scopes[]=backoffice:shop:read&scopes[]=backoffice:product:read&scopes[]=backoffice:product:write&scopes[]=backoffice:category:read
 ```
 
+[**More about ERP Integration**](https://github.com/selldone/erp)
+
+![](https://github.com/selldone/erp/blob/master/_doc/select-shop.png)
+
 2. They will select the shop and receive a copyable token.
 
 * **💡 Tip:** You can customize the link to request additional scopes (see below).
