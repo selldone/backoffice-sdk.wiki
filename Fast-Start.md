@@ -113,9 +113,8 @@ POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit
 | `sku`       | string  | Stock Keeping Unit |
 
 
-🚨 **IMPORTANT:** When editing a product, you only need to send the fields you want to update. The system **should not** reset or nullify other fields you don't include.
-If you notice any field being changed or cleared without you sending it (e.g., `SKU` gets removed), please report it to support immediately.
-For example, if you're only updating the `SKU`, just send the `SKU`—nothing else is required.
+🚨 **IMPORTANT:** Always send the complete set of product information when editing. Any fields you omit may be overwritten with `null` values.
+
 
 
 
