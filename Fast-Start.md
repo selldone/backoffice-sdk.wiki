@@ -70,6 +70,9 @@ GET https://api.selldone.com/shops/12345/products/all-admin?dir=*&products_only=
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
+[**More about fetch products API**](/Fetch-Products-List)
+
+
 ---
 
 ### 🔍 Retrieve Single Product Data
