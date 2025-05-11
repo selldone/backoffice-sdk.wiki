@@ -59,7 +59,7 @@ GET https://api.selldone.com/shops/{shop_id}/products/all-admin?dir=*&products_o
 | Parameter    | Description                                       |
 | ------------ | ------------------------------------------------- |
 | `offset`     | Starting index for pagination.                    |
-| `limit`      | Max items per request (up to 250).                |
+| `limit`      | Max items per request (up to 250 - Use 100 max for safe).                |
 | `updated_at` | ISO timestamp to get only recently updated items. |
 
 
