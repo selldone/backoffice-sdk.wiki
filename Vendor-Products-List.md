@@ -2,7 +2,7 @@
 
 Manage vendor-specific product offerings in multi-vendor shops. Use this API to list, update, add, or remove vendor-specific product data (price, quantity, variant, etc.).
 
-## 📌 Base URL
+## 📌 Base API URL
 
 ```
 https://api.selldone.com
