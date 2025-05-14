@@ -1,3 +1,9 @@
+## 📌 Base API URL
+
+```
+https://api.selldone.com
+```
+
 ## ✏️ Update Vendor Product
 
 Update a vendor-specific offer for a product in a multi-vendor marketplace. This includes price, stock, availability, discount period, and other vendor-level data.
