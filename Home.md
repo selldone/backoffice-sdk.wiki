@@ -1,68 +1,48 @@
 # Selldone Backoffice API
 
-Welcome to the official documentation for the **Selldone Backoffice API** — your gateway to building powerful integrations and tools for managing shops, products, orders, and more inside the Selldone ecosystem.
+Welcome to the official documentation for the **Selldone Backoffice API** — your gateway to building powerful integrations and tools for managing shops, products, orders, vendors, and more within the Selldone ecosystem.
 
 ---
 
 ## 📘 Start Here
 
-👉 [**Fast Start Guide**](Fast-Start) — Learn how to get an access token, fetch products, update a product, and make your first authenticated API request in under 5 minutes.
+👉 Begin with the [**Fast Start Guide**](Fast-Start) to learn how to authenticate, fetch product data, update a product, and make your first authenticated API call — all in under 5 minutes.
 
 ---
 
 ## 📂 Core Guides
 
-- 🔐 [**Access Token**](Access-Token) — Understand how to authenticate using ERP Bridge, OAuth2, or Personal Tokens.
-- 📦 [**Fetch Products List**](Fetch-Products-List) — Retrieve product data using filters, pagination, and search options.
-- 📝 [**Edit Product**](Edit-Product) — Update product details using flexible and secure field-based logic.
-
-
----
-
-## 🔄 Related Vendor Product Endpoints
-
-If you're running a **multi-vendor marketplace**, keep in mind that certain product fields — such as **price**, **inventory (quantity)**, **variant availability**, and **lead time** — are **vendor-specific**.
-
-This means the global `Edit Product` endpoint does **not** affect how each vendor offers the product individually.
-To manage vendor-specific data, you must use the following endpoints:
+* 🔐 [**Access Token**](Access-Token): Learn how to authenticate using ERP Bridge, OAuth2, or Personal Tokens.
+* 📦 [**Fetch Products List**](Fetch-Products-List): Retrieve product listings with filters, pagination, and search capabilities.
+* 📝 [**Edit Product**](Edit-Product): Update global product details using a flexible, secure field-based structure.
 
 ---
 
-### 🛠 Vendor Management Endpoints
+## 🔄 Vendor Product Management (for Multi-Vendor Marketplaces)
 
-* [`List Vendor Offers for a Product`](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list) — `GET /shops/{shop_id}/products/{product_id}/vendors`
-  Fetch a paginated list of all vendor-specific offerings for a product.
+If you're building a **multi-vendor marketplace**, keep in mind that certain product attributes — such as **price**, **inventory (quantity)**, **lead time**, and **variant availability** — are **vendor-specific**. Editing the product via the global `Edit Product` endpoint will **not** affect how each vendor lists or manages the product.
+To control vendor-specific data, you must use the following endpoints:
 
-* [`Add Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add) — `POST /shops/{shop_id}/products/{product_id}/vendors`
-  Assign a vendor to a product (and optionally to a specific variant), setting initial price, quantity, and lead time.
+* [`Get Vendor Product List`](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list) — `GET /shops/{shop_id}/products/{product_id}/vendors`
+  Retrieve all vendor-specific offers associated with a product.
 
-* [`Update Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-  Modify the price, quantity, availability, discount, or variant association of an existing vendor offer.
+* [`Create Vendor Product`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add) — `POST /shops/{shop_id}/products/{product_id}/vendors`
+  Assign a vendor to a product or variant, including pricing, quantity, and lead time.
 
-* [`Remove Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-  Detach a vendor from a product or variant.
+* [`Update Vendor Product`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+  Modify an existing vendor-specific offer — such as price, inventory, or discount details.
 
----
+* [`Delete Vendor Product`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+  Remove a vendor's offer for a product or variant.
 
-### 🧠 Why This Matters
-
-Each vendor in a marketplace may:
-
-* Set different prices and discounts
-* Hold their own inventory
-* Offer specific variants only
-* Define different shipping lead times
-
-This separation ensures accurate inventory tracking, pricing flexibility, and support for vendor-managed fulfillment systems.
-
+This vendor-specific layer ensures accurate stock tracking per vendor, allows pricing flexibility, and supports decentralized fulfillment. Vendors can independently manage what they sell, how much they stock, which variants they offer, and what delivery time they commit to — all while sharing a single global product listing.
 
 ---
 
 ## 🔧 Advanced Topics (coming soon)
 
-- 📄 Managing Orders
-- 📈 Custom Reports via API
-- 🧠 AI Automation Hooks
-- 🧰 ERP and CRM integrations
-- 🌐 Webhooks and Callback Listeners
-
+* 📄 Managing Orders
+* 📈 Custom Reports via API
+* 🧠 AI Automation Hooks
+* 🧰 ERP and CRM Integrations
+* 🌐 Webhooks and Callback Listeners
