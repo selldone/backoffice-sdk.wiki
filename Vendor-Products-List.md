@@ -128,21 +128,20 @@ Content-Type: application/json
 
 ---
 
-## ➕ Add New Vendor Product
-
-> See [[Create Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add#)] for full reference (Coming Soon)
-
----
-
-## ❌ Remove Vendor Product
-
-> See [[Delete Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update#)] for full reference
-
----
 
 ## 🧠 Tips
 
 * Use this API when managing inventory and pricing **per vendor** on marketplaces.
 * If you're a vendor, ask the shop owner to update your product info or use vendor panels.
 * Always verify if `variant_id` is required before assigning a product to a vendor.
+
+---
+
+### 🔗 Related Endpoints
+
+* [`Add Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add) — `POST /shops/{shop_id}/products/{product_id}/vendors`
+* [`Update Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+* [`Remove Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+
+
 
