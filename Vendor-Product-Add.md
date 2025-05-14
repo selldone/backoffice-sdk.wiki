@@ -1,13 +1,13 @@
-## ➕ Add Vendor Product
-
-Create a new vendor-specific offering for a product in a multi-vendor marketplace. Each vendor can offer a product (or variant) with their own price, quantity, and lead time.
-
-
 ## 📌 Base API URL
 
 ```
 https://api.selldone.com
 ```
+
+## ➕ Add Vendor Product
+
+Create a new vendor-specific offering for a product in a multi-vendor marketplace. Each vendor can offer a product (or variant) with their own price, quantity, and lead time.
+
 
 
 ### `POST /shops/{shop_id}/products/{product_id}/vendors`
