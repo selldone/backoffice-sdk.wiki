@@ -112,3 +112,14 @@ This parameter accepts a JSON object to filter with precision:
 GET https://api.selldone.com/shops/12345/products/all-admin?offset=0&limit=50&search=eco&sort=newest&available=true&with_total=true
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
+---
+
+### 🔗 Related Endpoints
+
+* [`List Products in Shop`](https://github.com/selldone/backoffice-sdk/wiki/products-list) — `GET /shops/{shop_id}/products`
+* [`Get Single Product`](https://github.com/selldone/backoffice-sdk/wiki/product-get) — `GET /shops/{shop_id}/products/{product_id}`
+* [`Create New Product`](https://github.com/selldone/backoffice-sdk/wiki/product-create) — `POST /shops/{shop_id}/products`
+* [`Update Product`](https://github.com/selldone/backoffice-sdk/wiki/product-update) — `PUT /shops/{shop_id}/products/{product_id}`
+* [`Delete Product`](https://github.com/selldone/backoffice-sdk/wiki/product-delete) — `DELETE /shops/{shop_id}/products/{product_id}`
+
+---
