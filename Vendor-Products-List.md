@@ -130,13 +130,13 @@ Content-Type: application/json
 
 ## ➕ Add New Vendor Product
 
-> See [[Create Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add#)](#) for full reference (Coming Soon)
+> See [[Create Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add#)] for full reference (Coming Soon)
 
 ---
 
 ## ❌ Remove Vendor Product
 
-> See [[Delete Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update#)](#) for full reference
+> See [[Delete Vendor Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update#)] for full reference
 
 ---
 
