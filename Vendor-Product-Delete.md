@@ -1,3 +1,9 @@
+## 📌 Base API URL
+
+```
+https://api.selldone.com
+```
+
 ## ❌ Remove Vendor Product
 
 Delete a vendor-specific offer for a product in a multi-vendor marketplace. This will remove the vendor's association with the product or variant.
