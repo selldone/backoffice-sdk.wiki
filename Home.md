@@ -23,6 +23,9 @@ Welcome to the official documentation for the **Selldone Backoffice API** — yo
 If you're building a **multi-vendor marketplace**, keep in mind that certain product attributes — such as **price**, **inventory (quantity)**, **lead time**, and **variant availability** — are **vendor-specific**. Editing the product via the global `Edit Product` endpoint will **not** affect how each vendor lists or manages the product.
 To control vendor-specific data, you must use the following endpoints:
 
+* [`Get Vendors List`](https://github.com/selldone/backoffice-sdk/wiki/Get-Vendors-List) — `GET /shops/{shop_id}/vendors`
+  Retrieve all vendors.
+
 * [`Get Vendor Product List`](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list) — `GET /shops/{shop_id}/products/{product_id}/vendors`
   Retrieve all vendor-specific offers associated with a product.
 
