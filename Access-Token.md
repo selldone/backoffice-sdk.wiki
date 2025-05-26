@@ -121,7 +121,15 @@ Here’s a comprehensive list of scopes you can include in your access link to d
 | backoffice\:reviews\:write          | Manage reviews                |
 | backoffice\:reviews\:read           | Read reviews                  |
 | backoffice\:property-set\:write     | Manage property sets          |
-| backoffice\:property-set\:read      | Read property sets            |
+
+
+### Vendor Panel Scopes
+Scope | Description
+-- | --
+vendor-read | Grants read access to vendors and their related assets within the vendor panel.
+vendor-write | Grants write access to vendors and their related assets within the vendor panel.
+
+
 
 ---
 
