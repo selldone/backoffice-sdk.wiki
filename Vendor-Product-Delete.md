@@ -1,43 +1,40 @@
-## 📌 Base API URL
+# Vendor Product Delete
+
+Delete a vendor-specific offer for a product in a multi-vendor marketplace. This removes the vendor's association with
+the product or variant; the product itself and other vendors' offers are not affected.
+
+> **Base URL:** `https://api.selldone.com`
+> **Auth header:** `Authorization: Bearer YOUR_ACCESS_TOKEN`
+
+## Endpoint
 
 ```
-https://api.selldone.com
+DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}
 ```
 
-## ❌ Remove Vendor Product
+SDK URL builder: `window.API.DELETE_PRODUCT_VENDOR(...)`.
 
-Delete a vendor-specific offer for a product in a multi-vendor marketplace. This will remove the vendor's association with the product or variant.
+## Permissions
 
-### `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+This endpoint is restricted to **marketplace owners**: the token needs the `backoffice:product:write` scope and access
+to the shop's **Marketplace** permission region. Vendors cannot delete their own offers through this API.
 
----
+## Path parameters
 
-### 🔐 Permissions
+| Name | Type | Description |
+|---|---|---|
+| `shop_id` | integer | ID of the shop. |
+| `product_id` | integer | ID of the product. |
+| `vendor_product_id` | integer | ID of the vendor's product offering. |
 
-This endpoint is restricted to **marketplace owners**.
-🚫 Vendors cannot delete their own offers directly through the API.
-
----
-
-### 📥 Path Parameters
-
-| Name                | Type    | Description                         |
-| ------------------- | ------- | ----------------------------------- |
-| `shop_id`           | integer | ID of the shop                      |
-| `product_id`        | integer | ID of the product                   |
-| `vendor_product_id` | integer | ID of the vendor’s product offering |
-
----
-
-### ✅ Example Request
+## Example request
 
 ```http
-DELETE /shops/123/products/456/vendors/789
+DELETE https://api.selldone.com/shops/123/products/456/vendors/789
+Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
----
-
-### ✅ Example Response
+## Example response
 
 ```json
 {
@@ -46,20 +43,15 @@ DELETE /shops/123/products/456/vendors/789
 }
 ```
 
----
+## Possible errors
 
-### ❌ Possible Errors
+| Error message | Reason |
+|---|---|
+| `Vendor product not found!` | Invalid `vendor_product_id`, or it is not linked to this product. |
+| `Only marketplace owner can delete this` | Token scope restriction, or a vendor tried to delete the offer. |
 
-| Error Message                            | Reason                                             |
-| ---------------------------------------- | -------------------------------------------------- |
-| `Vendor product not found!`              | Invalid `vendor_product_id` or not linked          |
-| `Only marketplace owner can delete this` | Token scope restriction or vendor trying to delete |
+## Related endpoints
 
----
-
-### 🔗 Related Endpoints
-
-* [`[List Vendor Offers for a Product](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list)`](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list) — `GET /shops/{shop_id}/products/{product_id}/vendors`
-* [`[Update Vendor Offer](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update)`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-* [`[Remove Vendor Offer](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete)`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-
+- [Vendor Products List](Vendor-Products-List): `GET /shops/{shop_id}/products/{product_id}/vendors`
+- [Vendor Product Add](Vendor-Product-Add): `POST /shops/{shop_id}/products/{product_id}/vendors`
+- [Vendor Product Update](Vendor-Product-Update): `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`

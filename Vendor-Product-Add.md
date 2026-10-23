@@ -1,59 +1,55 @@
-## 📌 Base API URL
+# Vendor Product Add
+
+Create a new vendor-specific offering for a product in a multi-vendor marketplace. Each vendor can offer a product (or
+one of its variants) with its own price, quantity and lead time.
+
+> **Base URL:** `https://api.selldone.com`
+> **Auth header:** `Authorization: Bearer YOUR_ACCESS_TOKEN`
+
+## Endpoint
 
 ```
-https://api.selldone.com
+POST /shops/{shop_id}/products/{product_id}/vendors
 ```
 
-## ➕ Add Vendor Product
+SDK URL builder: `window.API.POST_ADD_PRODUCT_VENDOR(shop_id, product_id)`.
 
-Create a new vendor-specific offering for a product in a multi-vendor marketplace. Each vendor can offer a product (or variant) with their own price, quantity, and lead time.
+## Permissions
 
+This endpoint is restricted to **marketplace owners**: the token needs the `backoffice:product:write` scope and access
+to the shop's **Marketplace** permission region. Vendors **cannot** add product offers themselves through this API.
 
+## Request body parameters
 
-### `POST /shops/{shop_id}/products/{product_id}/vendors`
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `vendor_id` | integer | Yes | ID of the vendor to assign the product to. |
+| `variant_id` | integer | Optional | Required if the product has variants. |
+| `raw_price` | number | Yes | Base price before applying pricing rules. |
+| `price` | number | Yes | Final sell price (ignored if `pricing_id` is used). |
+| `pricing_id` | integer | Optional | ID of a pricing plan to auto-calculate the price. |
+| `quantity` | integer | Yes | Initial inventory quantity. |
+| `lead` | integer | Yes | Delivery lead time in days (`-1` if unknown). |
+| `enable` | boolean | Optional | Default: `true`. Whether the offer is active. |
+| `currency` | string | Optional | Must match the product currency (for example `USD`). |
+| `commission` | number | Optional | Optional vendor commission override. |
+| `discount` | number | Optional | Optional discount percentage. |
+| `dis_start` | date | Optional | Discount start date. |
+| `dis_end` | date | Optional | Discount end date. |
 
----
+## Important notes
 
-### 🔐 Permissions
+- If the product has multiple variants, you **must** set `variant_id`.
+- Duplicate entries (same vendor and variant) are not allowed.
+- If a `pricing_id` is provided, `price` is calculated automatically as `raw_price × (1 + commission%)`, rounded
+  according to the currency format.
+- The currency must match the product's currency.
 
-This endpoint is restricted to **marketplace owners**. Vendors **cannot** directly add product offers themselves via this API.
+## Example request
 
----
-
-### 🔧 Request Body Parameters
-
-| Name         | Type    | Required | Description                                        |
-| ------------ | ------- | -------- | -------------------------------------------------- |
-| `vendor_id`  | integer | ✅ Yes    | ID of the vendor to assign the product to          |
-| `variant_id` | integer | Optional | Required if the product has variants               |
-| `raw_price`  | number  | ✅ Yes    | Base price before applying pricing rules           |
-| `price`      | number  | ✅ Yes    | Final sell price (ignored if `pricing_id` is used) |
-| `pricing_id` | integer | Optional | ID of pricing plan to auto-calculate price         |
-| `quantity`   | integer | ✅ Yes    | Initial inventory quantity                         |
-| `lead`       | integer | ✅ Yes    | Delivery lead time in days (-1 if unknown)         |
-| `enable`     | boolean | Optional | Default: `true` — whether the offer is active      |
-| `currency`   | string  | Optional | Must match the product currency (e.g. `USD`)       |
-| `commission` | number  | Optional | Optional vendor commission override                |
-| `discount`   | number  | Optional | Optional discount percentage                       |
-| `dis_start`  | date    | Optional | Discount start date                                |
-| `dis_end`    | date    | Optional | Discount end date                                  |
-
----
-
-### ⚠️ Important Notes
-
-* If the product has multiple variants, you **must** set `variant_id`.
-* Duplicate entries (same vendor and variant) are not allowed.
-* If a `pricing_id` is provided, `price` is auto-calculated as:
-  `raw_price × (1 + commission%)`, rounded per currency format.
-* Currency must match the product’s defined currency.
-
----
-
-### ✅ Example Request
-
-```bash
-POST /shops/123/products/456/vendors
+```http
+POST https://api.selldone.com/shops/123/products/456/vendors
+Authorization: Bearer YOUR_ACCESS_TOKEN
 Content-Type: application/json
 
 {
@@ -68,9 +64,7 @@ Content-Type: application/json
 }
 ```
 
----
-
-### ✅ Example Response
+## Example response
 
 ```json
 {
@@ -95,36 +89,25 @@ Content-Type: application/json
 }
 ```
 
----
+## Possible errors
 
-### ❌ Possible Errors
+| Error | Description |
+|---|---|
+| `Vendor not found` | The provided `vendor_id` does not exist. |
+| `Variant required` | The product has variants, but none was selected. |
+| `Duplicate vendor-product` | The vendor is already assigned to this product or variant. |
+| `Currency mismatch` | The offer currency does not match the product currency. |
+| `Pricing plan not found` | `pricing_id` is invalid. |
 
-| Error                      | Description                                           |
-| -------------------------- | ----------------------------------------------------- |
-| `Vendor not found`         | Provided `vendor_id` does not exist                   |
-| `Variant required`         | Product has variants, but none selected               |
-| `Duplicate vendor-product` | Vendor already assigned to this product/variant       |
-| `Currency mismatch`        | Vendor offer currency does not match product currency |
-| `Pricing plan not found`   | `pricing_id` is invalid                               |
+## Best practices
 
----
+- Check whether the product has variants before submitting.
+- Use pricing plans (`pricing_id`) for consistent commission handling across vendors.
+- Call [Vendor Products List](Vendor-Products-List) first to check for existing assignments.
 
-### 🧠 Best Practice
+## Related endpoints
 
-* Always validate whether the product has variants before submitting.
-* Use pricing plans (`pricing_id`) for consistent commission handling across vendors.
-* Use the **Get Product Vendors List** API to check for existing assignments before adding.
-
----
-
-### 🔗 Related Endpoints
-
-
-* [`List Vendor Offers for a Product`](https://github.com/selldone/backoffice-sdk/wiki/vendor-products-list) — `GET /shops/{shop_id}/products/{product_id}/vendors`
-* [`Update Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-* [`Remove Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-
-
----
-
-Would you like me to continue with the **DELETE** endpoint next?
+- [Vendor Products List](Vendor-Products-List): `GET /shops/{shop_id}/products/{product_id}/vendors`
+- [Vendor Product Update](Vendor-Product-Update): `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+- [Vendor Product Delete](Vendor-Product-Delete): `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+- [Get Vendors List](Get-Vendors-List): `GET /shops/{shop_id}/vendors`

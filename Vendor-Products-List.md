@@ -1,39 +1,51 @@
-# 📦 Vendor Product Management API (Multi-Vendor Marketplace)
+# Vendor Products List
 
-Manage vendor-specific product offerings in multi-vendor shops. Use this API to list, update, add, or remove vendor-specific product data (price, quantity, variant, etc.).
+Manage vendor-specific product offerings in multi-vendor shops. In a marketplace, each vendor that sells a product has
+its own **vendor product** (an offer) with its own price, quantity, variant and lead time. This page shows how to list
+those offers; the related pages show how to [add](Vendor-Product-Add), [update](Vendor-Product-Update) and
+[delete](Vendor-Product-Delete) them.
 
-## 📌 Base API URL
+> **Base URL:** `https://api.selldone.com`
+> **Auth header:** `Authorization: Bearer YOUR_ACCESS_TOKEN`
+
+## Get vendor products list
+
+Retrieve a paginated list of the vendor offers for a specific product in your marketplace.
 
 ```
-https://api.selldone.com
+GET /shops/{shop_id}/products/{product_id}/vendors
 ```
 
----
+JavaScript SDK equivalent:
 
-## 🔍 Get Vendor Products List
-
-Retrieve a paginated list of vendors offering a specific product in your marketplace.
-
-### `GET /shops/{shop_id}/products/{product_id}/vendors`
-
-### 🔧 Parameters
-
-| Name        | Type    | Required | Description                                |
-| ----------- | ------- | -------- | ------------------------------------------ |
-| `offset`    | number  | No       | Starting index for pagination (default: 0) |
-| `limit`     | number  | No       | Number of records to return (max: 200)     |
-| `sortBy`    | string  | No       | Field to sort by (default: `created_at`)   |
-| `sortDesc`  | boolean | No       | Sort descending if true (default: true)    |
-| `search`    | string  | No       | Search vendors by name, description, etc.  |
-| `vendor_id` | number  | No       | Filter results to a specific vendor        |
-
-### ✅ Example Request
-
-```bash
-GET /shops/123/products/456/vendors?limit=10&sortDesc=true
+```js
+const { vendor_products, total } =
+  await window.$backoffice.product.vendor.list(shop_id, product_id, offset, limit, options);
 ```
 
-### ✅ Example Response
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `offset` | number | No | Starting index for pagination (default: `0`). |
+| `limit` | number | No | Number of records to return (max: `200`). |
+| `sortBy` | string | No | Field to sort by (default: `created_at`). |
+| `sortDesc` | boolean | No | Sort descending if `true` (default: `true`). |
+| `search` | string | No | Search vendors by name, description and similar fields. |
+| `vendor_id` | number | No | Filter results to a specific vendor. |
+
+### Access requirements
+
+Your token needs the `backoffice:product:read` scope.
+
+### Example request
+
+```http
+GET https://api.selldone.com/shops/123/products/456/vendors?limit=10&sortDesc=true
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+### Example response
 
 ```json
 {
@@ -58,90 +70,23 @@ GET /shops/123/products/456/vendors?limit=10&sortDesc=true
 }
 ```
 
----
+## Update a vendor offer
 
-## ✏️ Update Vendor Product
+To change the price, availability or other data of one vendor's offer, use
+`PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`. The body parameters, pricing rules and
+errors are documented on [Vendor Product Update](Vendor-Product-Update).
 
-Update the pricing, availability, and metadata for a specific vendor's offering of a product.
+## Tips
 
-### `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+- Use these APIs to manage inventory and pricing **per vendor** in marketplaces.
+- These endpoints are for the marketplace owner. Vendors manage their own products from a vendor panel built with the
+  [Vendor SDK](https://github.com/selldone/vendor-sdk/wiki), or ask the shop owner to update their offer.
+- Always check whether `variant_id` is required (the product has variants) before assigning a product to a vendor.
+- The global [Edit Product](Edit-Product) endpoint does not change vendor-specific price, stock or lead time.
 
-### 🔐 Permissions
+## Related endpoints
 
-Marketplace owners only. Vendors themselves **cannot** call this endpoint to update their product data.
-
-### 🔧 Body Parameters
-
-| Name         | Type    | Required | Description                                                   |
-| ------------ | ------- | -------- | ------------------------------------------------------------- |
-| `raw_price`  | number  | No       | Base price before commission or discounts                     |
-| `price`      | number  | No       | Final price (will be auto-calculated if `pricing_id` is used) |
-| `pricing_id` | integer | No       | Optional ID of a pricing plan to auto-calculate price         |
-| `quantity`   | integer | No       | Available quantity for this vendor                            |
-| `enable`     | boolean | No       | Enable or disable this offer                                  |
-| `currency`   | string  | No       | ISO currency code (e.g., "USD")                               |
-| `commission` | number  | No       | Vendor commission percentage                                  |
-| `discount`   | number  | No       | Optional discount percentage                                  |
-| `dis_start`  | date    | No       | Discount start date                                           |
-| `dis_end`    | date    | No       | Discount end date                                             |
-| `variant_id` | integer | No       | ID of the variant (only if not already set)                   |
-| `lead`       | integer | No       | Lead time in days (can be -1 for unknown)                     |
-
-### ⚠️ Notes
-
-* You **cannot** change `variant_id` once it's set.
-* If a `pricing_id` is provided, `price` will be automatically calculated as:
-  `raw_price × (1 + commission%)`, rounded appropriately.
-
-### ✅ Example Request
-
-```bash
-PUT /shops/123/products/456/vendors/789
-Content-Type: application/json
-
-{
-  "raw_price": 8.5,
-  "pricing_id": 2,
-  "quantity": 50,
-  "enable": true,
-  "currency": "USD",
-  "commission": 10,
-  "lead": 3
-}
-```
-
-### ✅ Example Response
-
-```json
-{
-  "success": true,
-  "vendor_product": {
-    "id": 789,
-    "price": 9.35,
-    "quantity": 50,
-    "enable": true,
-    "currency": "USD",
-    ...
-  }
-}
-```
-
----
-
-
-## 🧠 Tips
-
-* Use this API when managing inventory and pricing **per vendor** on marketplaces.
-* If you're a vendor, ask the shop owner to update your product info or use vendor panels.
-* Always verify if `variant_id` is required before assigning a product to a vendor.
-
----
-
-### 🔗 Related Endpoints
-
-* [`Add Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-add) — `POST /shops/{shop_id}/products/{product_id}/vendors`
-* [`Update Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-update) — `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-* [`Remove Vendor Offer`](https://github.com/selldone/backoffice-sdk/wiki/vendor-product-delete) — `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
-
-
-
+- [Vendor Product Add](Vendor-Product-Add): `POST /shops/{shop_id}/products/{product_id}/vendors`
+- [Vendor Product Update](Vendor-Product-Update): `PUT /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+- [Vendor Product Delete](Vendor-Product-Delete): `DELETE /shops/{shop_id}/products/{product_id}/vendors/{vendor_product_id}`
+- [Get Vendors List](Get-Vendors-List): `GET /shops/{shop_id}/vendors`

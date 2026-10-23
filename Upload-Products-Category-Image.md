@@ -1,60 +1,57 @@
-### 🗂️ Upload Category Image
+# Upload Products Category Image
 
-**Endpoint:**  
-`POST https://api.selldone.com/shops/{shop_id}/categories/{category_id}/edit/upload`
+Upload or replace the image of a product category (a folder in the Products Manager). The file is sent as
+`multipart/form-data` in the `photo` field. Your token needs the `backoffice:category:write` scope.
 
-Use this endpoint to upload or replace a **category image**. Send the file as `multipart/form-data` with the `photo` field.
+## Endpoint
 
----
+```
+POST https://api.selldone.com/shops/{shop_id}/categories/{category_id}/edit/upload
+```
 
-#### ✅ Path Parameters
+SDK URL builder: `window.API.POST_UPLOAD_CATEGORY_IMAGE(shop_id, category_id)`.
 
-| Parameter      | Type   | Description           |
-|----------------|--------|-----------------------|
-| `shop_id`      | string | Target shop ID.       |
-| `category_id`  | string | Target category ID.   |
+## Path parameters
 
----
+| Parameter | Type | Description |
+|---|---|---|
+| `shop_id` | string | Target shop ID. |
+| `category_id` | string | Target category ID. |
 
-#### ✅ Body (multipart/form-data)
+## Body (multipart/form-data)
 
-| Field   | Type | Description                         |
-|---------|------|-------------------------------------|
-| `photo` | file | **Required.** The image to upload.  |
+| Field | Type | Description |
+|---|---|---|
+| `photo` | file | **Required.** The image to upload. |
 
----
-
-#### 🧱 File Constraints
+## File constraints
 
 | Constraint | Value |
-|-----------|-------|
-| Max size  | `2048 KB` (≈ 2 MB) |
+|---|---|
+| Max size | `2048 KB` (about 2 MB) |
 | MIME types | `jpg`, `jpeg`, `png`, `gif`, `webp`, `svg` |
 
-> Tip: When sending `multipart/form-data`, **do not** manually set the `Content-Type` header; let your HTTP client set the boundary automatically.
+> **Tip:** when sending `multipart/form-data`, **do not** set the `Content-Type` header manually; let your HTTP client
+> set the boundary automatically.
 
----
+## Access requirements
 
-#### 📘 Access Requirements
-
-Valid bearer token with write access to the shop’s **catalog/categories**.  
+A valid bearer token with write access to the shop's **catalog/categories**.
 Header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
 
----
-
-#### ✅ Example Request (cURL)
+## Example request (cURL)
 
 ```bash
 TOKEN="YOUR_ACCESS_TOKEN"
 SHOP_ID="12345"
 CATEGORY_ID="999"
 
-curl -X POST   "https://api.selldone.com/shops/${SHOP_ID}/categories/${CATEGORY_ID}/edit/upload"   -H "Authorization: Bearer ${TOKEN}"   -F "photo=@/absolute/path/to/category-image.webp"
+curl -X POST "https://api.selldone.com/shops/${SHOP_ID}/categories/${CATEGORY_ID}/edit/upload" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -F "photo=@/absolute/path/to/category-image.webp"
 ```
 
----
-
-#### ✅ Example Request (JavaScript — Axios)
+## Example request (JavaScript, Axios)
 
 ```js
 import axios from "axios";
@@ -68,22 +65,26 @@ import axios from "axios";
  * @param {File|Blob} params.file    - Image file
  */
 async function uploadCategoryImage({ token, shopId, categoryId, file }) {
-  const url = \`https://api.selldone.com/shops/\${shopId}/categories/\${categoryId}/edit/upload\`;
+  const url = `https://api.selldone.com/shops/${shopId}/categories/${categoryId}/edit/upload`;
   const fd = new FormData();
   fd.append("photo", file); // File | Blob
 
   const res = await axios.post(url, fd, {
-    headers: { Authorization: \`Bearer \${token}\` },
+    headers: { Authorization: `Bearer ${token}` },
   });
   return res.data;
 }
 ```
 
----
+## Notes and best practices
 
-#### 🔎 Notes & Best Practices
+- Keep images optimized (for example **WebP** or compressed **JPEG**) to improve load speed.
+- Use descriptive file names (for example `cat-home-decor.webp`) for easier asset management.
+- If you receive **413 Payload Too Large**, compress the image below **2 MB**.
+- If you receive **415** or **422**, make sure you used `multipart/form-data` and an allowed MIME type.
 
-- Keep images optimized (e.g., **WebP** or compressed **JPEG**) to improve load speed.  
-- Use descriptive names (e.g., `cat-home-decor.webp`) for easier asset management.  
-- If you receive **413 Payload Too Large**, compress the image below **2 MB**.  
-- If you receive **415/422**, ensure you used `multipart/form-data` and an allowed MIME type.
+## Related
+
+- [Add Images to Products/Variants](Add-Images-to-Products-Variants)
+- [JavaScript SDK: `category.list`](JavaScript-SDK#category)
+- [Fetch Products List](Fetch-Products-List)

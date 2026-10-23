@@ -1,146 +1,123 @@
-# Image Uploads (Products & Variants)
+# Add Images to Products/Variants
 
-_Base URL: `https://api.selldone.com`_
+This page shows how to upload images with the Selldone REST API: the product's main image, gallery images shared by
+all variants, gallery images for a specific variant, and blog category icons. All uploads are `multipart/form-data`
+requests with a single `photo` file field.
 
-This page shows exactly how to upload images via the Selldone REST API — focusing only on product images (main and gallery, including per‑variant) and blog category icons.
+> **Base URL:** `https://api.selldone.com`
+> **Auth header:** `Authorization: Bearer YOUR_ACCESS_TOKEN`
 
----
+| Upload | Endpoint | Scope | SDK URL builder |
+|---|---|---|---|
+| Product main image | `POST /shops/{shop_id}/products/{product_id}/edit/upload/icon` | `backoffice:product:write` | `POST_UPLOAD_PRODUCT_MAIN_IMAGE` |
+| Gallery image (all variants) | `POST /shops/{shop_id}/products/{product_id}/edit/upload/cover` | `backoffice:product:write` | `POST_UPLOAD_PRODUCT_COVER` |
+| Gallery image (one variant) | `POST /shops/{shop_id}/products/{product_id}/edit/upload/cover/{variant_id}` | `backoffice:product:write` | `POST_UPLOAD_PRODUCT_COVER` |
+| Blog category icon | `POST /shops/{shop_id}/blog/categories/{category_id}/icon` | `articles` | `POST_UPLOAD_SHOP_BLOG_CATEGORY_ICON` |
 
-### 🖼️ Upload Product Main Image
+> **Tip:** when sending `multipart/form-data`, **do not** set the `Content-Type` header manually; let your HTTP client
+> set the boundary automatically.
 
-**Endpoint:**  
-`POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/icon`
+## Upload the product main image
 
-Use this endpoint to set the **main image** of a product. Send the file as `multipart/form-data` with the `photo` field.
+```
+POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/icon
+```
 
----
+Sets the **main image** of a product.
 
-#### ✅ Body (multipart/form-data)
+**Body (multipart/form-data)**
 
-| Field   | Type | Description                |
-|---------|------|----------------------------|
+| Field | Type | Description |
+|---|---|---|
 | `photo` | file | **Required.** Image file. |
 
----
-
-#### 🧱 File Constraints
+**File constraints**
 
 | Constraint | Value |
-|-----------|-------|
-| Max size  | `3072 KB` (≈ 3 MB) |
+|---|---|
+| Max size | `3072 KB` (about 3 MB) |
 | MIME types | `jpg`, `jpeg`, `png`, `gif`, `webp`, `svg` |
 
-> Tip: When sending `multipart/form-data`, **do not** manually set the `Content-Type` header; let your HTTP client set the boundary automatically.
+**Access requirements:** an authenticated request with write access to the shop's products.
 
----
-
-#### 📘 Access Requirements
-
-Authenticated request with write access to the shop’s products (Backoffice).  
-Header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
-
----
-
-#### ✅ Example Request (cURL)
+**Example request (cURL)**
 
 ```bash
 TOKEN="YOUR_ACCESS_TOKEN"
 SHOP_ID="12345"
 PRODUCT_ID="67890"
 
-curl -X POST   "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/icon"   -H "Authorization: Bearer ${TOKEN}"   -F "photo=@/absolute/path/to/image.webp"
+curl -X POST "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/icon" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -F "photo=@/absolute/path/to/image.webp"
 ```
 
----
+## Upload a product gallery image (all variants)
 
-### 🖼️ Upload Product Gallery Image (All Variants)
+```
+POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/cover
+```
 
-**Endpoint:**  
-`POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/cover`
+Adds an image to the **product gallery**, visible for **all variants** of the product.
 
-Use this endpoint to add an image to the **product gallery** visible for **all variants** of the product.
+**Body (multipart/form-data)**
 
----
-
-#### ✅ Body (multipart/form-data)
-
-| Field   | Type | Description                |
-|---------|------|----------------------------|
+| Field | Type | Description |
+|---|---|---|
 | `photo` | file | **Required.** Image file. |
 
----
-
-#### 🧱 File Constraints
+**File constraints**
 
 | Constraint | Value |
-|-----------|-------|
-| Max size  | `3072 KB` (≈ 3 MB) |
+|---|---|
+| Max size | `3072 KB` (about 3 MB) |
 | MIME types | `jpg`, `jpeg`, `png`, `gif`, `webp`, `svg` |
 
----
+**Access requirements:** an authenticated request with write access to the shop's products.
 
-#### 📘 Access Requirements
-
-Authenticated request with write access to the shop’s products (Backoffice).  
-Header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
-
----
-
-#### ✅ Example Request (cURL)
+**Example request (cURL)**
 
 ```bash
 TOKEN="YOUR_ACCESS_TOKEN"
 SHOP_ID="12345"
 PRODUCT_ID="67890"
 
-curl -X POST   "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/cover"   -H "Authorization: Bearer ${TOKEN}"   -F "photo=@/absolute/path/to/gallery-1.jpg"
+curl -X POST "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/cover" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -F "photo=@/absolute/path/to/gallery-1.jpg"
 ```
 
----
+## Upload a product gallery image (specific variant)
 
-### 🖼️ Upload Product Gallery Image (Specific Variant)
+```
+POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/cover/{variant_id}
+```
 
-**Endpoint:**  
-`POST https://api.selldone.com/shops/{shop_id}/products/{product_id}/edit/upload/cover/{variant_id}`
+Adds an image to the **gallery of a specific variant**. If the image should appear for **all variants**, use the
+previous endpoint without `{variant_id}`.
 
-Use this endpoint to add an image to the **gallery of a specific variant**.  
-If you want the image to appear for **all variants**, use the previous endpoint without `{variant_id}`.
+**Path parameter**
 
----
+| Parameter | Type | Description |
+|---|---|---|
+| `variant_id` | string | Target variant ID (required here). |
 
-#### ✅ Path Parameter
+**Body (multipart/form-data)**
 
-| Parameter     | Type   | Description                        |
-|---------------|--------|------------------------------------|
-| `variant_id`  | string | Target variant ID (required here). |
-
----
-
-#### ✅ Body (multipart/form-data)
-
-| Field   | Type | Description                |
-|---------|------|----------------------------|
+| Field | Type | Description |
+|---|---|---|
 | `photo` | file | **Required.** Image file. |
 
----
-
-#### 🧱 File Constraints
+**File constraints**
 
 | Constraint | Value |
-|-----------|-------|
-| Max size  | `3072 KB` (≈ 3 MB) |
+|---|---|
+| Max size | `3072 KB` (about 3 MB) |
 | MIME types | `jpg`, `jpeg`, `png`, `gif`, `webp`, `svg` |
 
----
+**Access requirements:** an authenticated request with write access to the shop's products.
 
-#### 📘 Access Requirements
-
-Authenticated request with write access to the shop’s products (Backoffice).  
-Header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
-
----
-
-#### ✅ Example Request (cURL)
+**Example request (cURL)**
 
 ```bash
 TOKEN="YOUR_ACCESS_TOKEN"
@@ -148,24 +125,52 @@ SHOP_ID="12345"
 PRODUCT_ID="67890"
 VARIANT_ID="abcde12345"
 
-curl -X POST   "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/cover/${VARIANT_ID}"   -H "Authorization: Bearer ${TOKEN}"   -F "photo=@/absolute/path/to/variant-image.png"
+curl -X POST "https://api.selldone.com/shops/${SHOP_ID}/products/${PRODUCT_ID}/edit/upload/cover/${VARIANT_ID}" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -F "photo=@/absolute/path/to/variant-image.png"
 ```
 
----
+## Upload a blog category icon
 
-#### 📘 Access Requirements
+```
+POST https://api.selldone.com/shops/{shop_id}/blog/categories/{category_id}/icon
+```
 
-Authenticated request with write access to Blog/Content (Backoffice).  
-Header: `Authorization: Bearer YOUR_ACCESS_TOKEN`
+Sets the icon of a blog category. The file is sent in the `photo` field.
 
----
+**Access requirements:** an authenticated request with write access to the shop's blog and content (`articles` scope).
 
-#### ✅ Example Request (cURL)
+**Example request (cURL)**
 
 ```bash
 TOKEN="YOUR_ACCESS_TOKEN"
 SHOP_ID="12345"
 CATEGORY_ID="999"
 
-curl -X POST   "https://api.selldone.com/shops/${SHOP_ID}/blog/categories/${CATEGORY_ID}/icon"   -H "Authorization: Bearer ${TOKEN}"   -F "photo=@/absolute/path/to/category.svg"
+curl -X POST "https://api.selldone.com/shops/${SHOP_ID}/blog/categories/${CATEGORY_ID}/icon" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -F "photo=@/absolute/path/to/category.svg"
 ```
+
+## Upload from JavaScript
+
+```js
+async function uploadProductImage({ shopId, productId, variantId = null, file }) {
+  const fd = new FormData();
+  fd.append("photo", file); // File or Blob
+
+  const url = variantId
+    ? `https://api.selldone.com/shops/${shopId}/products/${productId}/edit/upload/cover/${variantId}`
+    : `https://api.selldone.com/shops/${shopId}/products/${productId}/edit/upload/cover`;
+
+  const { data } = await window.axios.post(url, fd); // Authorization header set globally
+  return data;
+}
+```
+
+## Related
+
+- [Upload Products Category Image](Upload-Products-Category-Image)
+- [Edit Product](Edit-Product)
+- [Edit Product's Variant](Edit-Product's-Variant)
+- [Rate Limits](Rate-Limits)
